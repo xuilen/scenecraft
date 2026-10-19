@@ -1,0 +1,15 @@
+node_modules/
+.next/
+out/
+.env*
+!.env.example
+*.tsbuildinfo
+test-results/
+artifacts/
+
+# Local preparation materials and raw verification captures stay private.
+/AGENTS.md
+/docs/*
+!/docs/ARCHITECTURE.md
+!/docs/MODELS.md
+!/docs/TESTING.md
