@@ -73,9 +73,29 @@ export function ModelSettings({
     setError("");
   }, [selection.provider, selection.model]);
   useEffect(() => {
-    setEditing(false);
+    const shouldAutoOpen =
+      !!configuration?.pageConfigurationAllowed &&
+      !selected?.configured &&
+      !pageConnection;
     setKeyDraft("");
-  }, [selection.provider]);
+    if (shouldAutoOpen) {
+      setUrlDraft(selected?.baseURL || "");
+      setProtocolDraft(selected?.protocol || "openai");
+      setJsonDraft(selected?.jsonMode ?? true);
+      setDisableThinking(selection.provider === "deepseek");
+      setEditing(true);
+    } else {
+      setEditing(false);
+    }
+  }, [
+    selection.provider,
+    configuration?.pageConfigurationAllowed,
+    selected?.configured,
+    selected?.baseURL,
+    selected?.protocol,
+    selected?.jsonMode,
+    pageConnection,
+  ]);
   function openEditor() {
     setKeyDraft("");
     setUrlDraft(pageConnection?.baseURL || selected?.baseURL || "");
@@ -239,6 +259,16 @@ export function ModelSettings({
             {pageConnection?.baseURL || selected?.baseURL || "尚未设置接口地址"}
           </small>
         </div>
+        {!configuration && (
+          <p className="model-error" role="status">
+            正在读取模型服务配置，如长时间未加载请点击下方“刷新配置”。
+          </p>
+        )}
+        {configuration && !configuration.pageConfigurationAllowed && (
+          <p className="model-error" role="status">
+            当前运行模式未开放网页输入密钥。如需在网页直接配置 API Key，请在 <code>.env.local</code> 中设置 <code>AI_ALLOW_PAGE_KEYS=true</code> 后重启服务。
+          </p>
+        )}
         {configuration?.pageConfigurationAllowed && !editing && (
           <button type="button" className="outline wide" onClick={openEditor}>
             {pageConnection ? "重新配置本页服务" : "在网页配置密钥与地址"}

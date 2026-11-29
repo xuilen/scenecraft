@@ -572,15 +572,17 @@ export default function Studio() {
             className={`mode-badge ${s.mode}`}
             onClick={() => setModePanel(!modePanel)}
             disabled={!!busy}
+            title="点击切换模式或配置 AI API 密钥与地址"
           >
             <span className="status-dot" />
+            <Settings2 size={13} />
             {s.mode === "demo"
-              ? "Demo Cache"
+              ? "示例缓存 · 配置 AI"
               : source === "Fallback Cache"
-                ? "Fallback Cache"
+                ? "缓存降级 · 配置 AI"
                 : configured
-                  ? "Live AI"
-                  : "Live AI · 未配置"}
+                  ? "真实 AI · 已配置"
+                  : "真实 AI · 点击配置 Key"}
             <ChevronDown size={13} />
           </button>
           <span className="desktop-only saved">
