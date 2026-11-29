@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="1200" height="320" role="img" aria-label="一幕成戏 SceneCraft v2.0 Studio Banner">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#192c25" />
+      <stop offset="55%" stop-color="#213a31" />
+      <stop offset="100%" stop-color="#2a5241" />
+    </linearGradient>
+    <radialGradient id="glow" cx="78%" cy="22%" r="55%">
+      <stop offset="0%" stop-color="#4e9474" stop-opacity="0.28" />
+      <stop offset="100%" stop-color="#192c25" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="cardGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fffefb" stop-opacity="0.11" />
+      <stop offset="100%" stop-color="#fffefb" stop-opacity="0.04" />
+    </linearGradient>
+  </defs>
+
+  <!-- Canvas -->
+  <rect width="1200" height="320" rx="20" fill="url(#bgGrad)" />
+  <rect width="1200" height="320" rx="20" fill="url(#glow)" />
+  <rect x="1" y="1" width="1198" height="318" rx="19" fill="none" stroke="#ffffff" stroke-opacity="0.1" stroke-width="1.5" />
+
+  <!-- Subtle Editorial Grid Accent -->
+  <g stroke="#ffffff" stroke-opacity="0.045" stroke-width="1">
+    <line x1="80" y1="0" x2="80" y2="320" />
+    <line x1="760" y1="0" x2="760" y2="320" />
+    <line x1="0" y1="264" x2="1200" y2="264" />
+  </g>
+
+  <!-- Brand Clapperboard Emblem -->
+  <g transform="translate(80, 62)">
+    <rect width="54" height="54" rx="13" fill="#fffefb" fill-opacity="0.12" stroke="#b9d6c6" stroke-opacity="0.32" />
+    <path d="M16 22 L38 22 L38 38 C38 39.6 36.7 41 35 41 L19 41 C17.3 41 16 39.6 16 38 Z" fill="none" stroke="#eef5ea" stroke-width="2" stroke-linejoin="round" />
+    <path d="M16 22 L38 15 L36.5 11 L14.5 18 Z" fill="#8fd1ae" fill-opacity="0.9" />
+    <line x1="23" y1="22" x2="20" y2="16" stroke="#192c25" stroke-width="1.8" />
+    <line x1="31" y1="19.5" x2="28" y2="13.5" stroke="#192c25" stroke-width="1.8" />
+  </g>
+
+  <!-- Eyebrow & Version Pill -->
+  <text x="152" y="84" fill="#9bc2ad" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12" font-weight="600" letter-spacing="3">
+    THE SCENE STUDIO
+  </text>
+  <rect x="306" y="70" width="52" height="20" rx="10" fill="#8fd1ae" fill-opacity="0.18" stroke="#8fd1ae" stroke-opacity="0.45" />
+  <text x="332" y="84" text-anchor="middle" fill="#c7eed8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700">
+    v2.0
+  </text>
+
+  <!-- Title -->
+  <text x="150" y="126" fill="#fffefb" font-family="'Noto Serif SC', 'Source Han Serif SC', 'Songti SC', Georgia, serif" font-size="40" font-weight="600" letter-spacing="2">
+    一幕成戏 · SceneCraft
+  </text>
+
+  <!-- Subtitle -->
+  <text x="80" y="176" fill="#d7e4dc" font-family="'PingFang SC', 'Microsoft YaHei', ui-sans-serif, sans-serif" font-size="18" font-weight="400">
+    把一个念头，写成一场有分量的戏。
+  </text>
+  <text x="80" y="206" fill="#9db5a7" font-family="'PingFang SC', 'Microsoft YaHei', ui-sans-serif, sans-serif" font-size="14">
+    面向短剧创作者的 AI 单场戏共创工作台 — 原子级局部锁段改写 · 戏剧张力雷达 · 工业双视图 · Fountain 导出
+  </text>
+
+  <!-- Feature Pills -->
+  <g transform="translate(80, 232)" font-family="'PingFang SC', 'Microsoft YaHei', ui-sans-serif, sans-serif" font-size="12" fill="#d9eadf">
+    <rect x="0" y="0" width="132" height="28" rx="14" fill="url(#cardGrad)" stroke="#ffffff" stroke-opacity="0.16" />
+    <text x="66" y="18" text-anchor="middle">原子锁段精修</text>
+
+    <rect x="144" y="0" width="132" height="28" rx="14" fill="url(#cardGrad)" stroke="#ffffff" stroke-opacity="0.16" />
+    <text x="210" y="18" text-anchor="middle">戏剧张力雷达</text>
+
+    <rect x="288" y="0" width="144" height="28" rx="14" fill="url(#cardGrad)" stroke="#ffffff" stroke-opacity="0.16" />
+    <text x="360" y="18" text-anchor="middle">卡片 / 工业双视图</text>
+
+    <rect x="444" y="0" width="144" height="28" rx="14" fill="url(#cardGrad)" stroke="#ffffff" stroke-opacity="0.16" />
+    <text x="516" y="18" text-anchor="middle">Fountain 标准导出</text>
+  </g>
+
+  <!-- Right Side: Stylized Mini Screenplay & Tension Radar Card -->
+  <g transform="translate(804, 46)">
+    <rect width="336" height="228" rx="14" fill="#fffefb" fill-opacity="0.96" />
+    <rect width="336" height="228" rx="14" fill="none" stroke="#dce4da" stroke-width="1" />
+
+    <!-- Mini Tension Radar Strip -->
+    <rect x="18" y="18" width="300" height="36" rx="8" fill="#f5f6f0" stroke="#e2e6dc" />
+    <text x="30" y="40" fill="#2b624a" font-family="'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" font-weight="600">张力雷达 5.3/10</text>
+    <!-- Mini Bars -->
+    <g transform="translate(148, 25)">
+      <rect x="0" y="11" width="7" height="11" rx="2" fill="#cf8a36" />
+      <rect x="11" y="4" width="7" height="18" rx="2" fill="#c85238" />
+      <rect x="22" y="9" width="7" height="13" rx="2" fill="#cf8a36" />
+      <rect x="33" y="14" width="7" height="8" rx="2" fill="#bcc6b9" />
+      <rect x="44" y="7" width="7" height="15" rx="2" fill="#cf8a36" />
+      <rect x="55" y="2" width="7" height="20" rx="2" fill="#c85238" />
+      <rect x="66" y="8" width="7" height="14" rx="2" fill="#cf8a36" />
+      <rect x="77" y="5" width="7" height="17" rx="2" fill="#c85238" />
+      <rect x="88" y="12" width="7" height="10" rx="2" fill="#bcc6b9" />
+      <rect x="99" y="6" width="7" height="16" rx="2" fill="#cf8a36" />
+      <rect x="110" y="3" width="7" height="19" rx="2" fill="#c85238" />
+      <rect x="121" y="9" width="7" height="13" rx="2" fill="#cf8a36" />
+      <rect x="132" y="11" width="7" height="11" rx="2" fill="#cf8a36" />
+      <rect x="143" y="7" width="7" height="15" rx="2" fill="#cf8a36" />
+    </g>
+
+    <!-- Mini Screenplay Lines -->
+    <text x="24" y="78" fill="#5e7164" font-family="ui-monospace, monospace" font-size="10" font-weight="700" letter-spacing="1">INT. 旧客厅 - 深夜</text>
+    <line x1="24" y1="86" x2="312" y2="86" stroke="#e6ebe2" stroke-width="1" />
+
+    <rect x="24" y="96" width="288" height="10" rx="4" fill="#e9ede6" />
+    <rect x="24" y="112" width="224" height="10" rx="4" fill="#eef1eb" />
+
+    <!-- Highlighted Surgical Selection Block -->
+    <rect x="18" y="132" width="300" height="52" rx="7" fill="#edf5ea" stroke="#8eb694" stroke-width="1.2" />
+    <rect x="18" y="132" width="4" height="52" rx="2" fill="#2b624a" />
+    <text x="32" y="150" fill="#2b624a" font-family="'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10" font-weight="700">林晓 · 局部锁段精修中</text>
+    <text x="32" y="170" fill="#263c34" font-family="'Noto Serif SC', Georgia, serif" font-size="11">「卡换过去。这台……我帮你收着。」</text>
+
+    <!-- Footer Pill -->
+    <text x="24" y="208" fill="#8b968c" font-family="ui-monospace, monospace" font-size="10">SCENE 01 · FOUNTAIN READY</text>
+    <rect x="234" y="194" width="84" height="20" rx="5" fill="#2b624a" />
+    <text x="276" y="208" text-anchor="middle" fill="#fffefb" font-family="'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10" font-weight="600">接受替换</text>
+  </g>
+</svg>

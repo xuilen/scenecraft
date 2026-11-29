@@ -13,3 +13,7 @@ artifacts/
 !/docs/ARCHITECTURE.md
 !/docs/MODELS.md
 !/docs/TESTING.md
+!/docs/assets/
+!/docs/screenshots/
+/docs/screenshots/*
+!/docs/screenshots/studio-v2-*.png

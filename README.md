@@ -208,6 +208,6 @@ npm run evaluate:live -- --provider deepseek
 ## 📚 延伸文档
 
 - [工程红线手册 (RULEBOOK.md)](RULEBOOK.md) — 5 道不可违背的架构红线与防错字典
-- [系统架构说明 (docs/ARCHITECTURE.md)](docs/ARCHITECTURE.md) · [系统设计 (docs/SYSTEM_DESIGN.md)](docs/SYSTEM_DESIGN.md)
-- [模型配置指南 (docs/MODELS.md)](docs/MODELS.md) · [测试与验证说明 (docs/TESTING.md)](docs/TESTING.md)
-- [产品需求文档 (docs/PRD.md)](docs/PRD.md) · [版本路线图 (docs/ROADMAP.md)](docs/ROADMAP.md)
+- [系统架构说明 (docs/ARCHITECTURE.md)](docs/ARCHITECTURE.md) — 领域模型、双通道路由与设计取舍
+- [模型配置指南 (docs/MODELS.md)](docs/MODELS.md) — 多供应商协议与凭据隔离说明
+- [测试与验证说明 (docs/TESTING.md)](docs/TESTING.md) — 自动化测试范围与真实联调方法
