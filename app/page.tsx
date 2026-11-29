@@ -2,14 +2,18 @@
 import { useEffect, useRef, useState } from "react";
 import { ZodError } from "zod";
 import {
+  Activity,
+  AlertTriangle,
   ArrowRight,
   ArrowUpRight,
   Check,
   ChevronDown,
   Clapperboard,
   Download,
+  FileCode2,
   FileText,
   History,
+  LayoutList,
   Lightbulb,
   LoaderCircle,
   LockKeyhole,
@@ -103,6 +107,8 @@ export default function Studio() {
   const [elapsed, setElapsed] = useState<number | null>(null);
   const [edit, setEdit] = useState<SceneBlock | null>(null);
   const [modePanel, setModePanel] = useState(false);
+  const [exportMenu, setExportMenu] = useState(false);
+  const exportMenuRef = useRef<HTMLDivElement | null>(null);
   const [configuration, setConfiguration] = useState<ModelConfiguration | null>(
     null,
   );
@@ -264,6 +270,26 @@ export default function Studio() {
   useEffect(() => {
     setProposal(null);
   }, [s.intent]);
+  useEffect(() => {
+    if (!exportMenu) return;
+    const onPointerDown = (event: MouseEvent) => {
+      if (
+        exportMenuRef.current &&
+        !exportMenuRef.current.contains(event.target as Node)
+      ) {
+        setExportMenu(false);
+      }
+    };
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setExportMenu(false);
+    };
+    window.addEventListener("mousedown", onPointerDown);
+    window.addEventListener("keydown", onKeyDown);
+    return () => {
+      window.removeEventListener("mousedown", onPointerDown);
+      window.removeEventListener("keydown", onKeyDown);
+    };
+  }, [exportMenu]);
 
   async function call(action: AIAction) {
     if (requestLock.current) return;
@@ -512,10 +538,14 @@ export default function Studio() {
       <header className="topbar">
         <a className="brand" href="/" aria-label="一幕成戏首页">
           <span className="brand-icon">
-            <Clapperboard size={23} />
+            <Clapperboard size={21} />
           </span>
           <strong>
-            一幕成戏<span>SCENECRAFT</span>
+            <span className="brand-title-row">
+              一幕成戏
+              <em className="version-pill">v2.0</em>
+            </span>
+            <span className="brand-sub">SCENECRAFT STUDIO</span>
           </strong>
         </a>
         <div className="project-name">
@@ -574,27 +604,70 @@ export default function Studio() {
               <Redo2 size={17} />
             </button>
           </div>
-          <div style={{ display: "flex", gap: "6px" }}>
+          <div className="export-dropdown" ref={exportMenuRef}>
             <button
               type="button"
               className="export-btn"
               disabled={!s.blocks.length || !!edit}
-              onClick={() => download("fountain")}
-              title="导出标准工业 Fountain 格式 (.fountain)"
+              aria-haspopup="menu"
+              aria-expanded={exportMenu}
+              onClick={() => setExportMenu((open) => !open)}
+              title="导出当前剧本（支持 Fountain / Markdown / 纯文本）"
             >
               <Download size={14} />
-              <span>Fountain</span>
+              <span>导出剧本</span>
+              <ChevronDown size={13} />
             </button>
-            <button
-              type="button"
-              className="export-btn"
-              disabled={!s.blocks.length || !!edit}
-              onClick={() => download("md")}
-              title="导出 Markdown 格式 (.md)"
-            >
-              <Download size={14} />
-              <span>Markdown</span>
-            </button>
+            {exportMenu && (
+              <div className="export-menu" role="menu" aria-label="选择导出格式">
+                <button
+                  type="button"
+                  role="menuitem"
+                  className="export-menu-item featured"
+                  onClick={() => {
+                    setExportMenu(false);
+                    download("fountain");
+                  }}
+                >
+                  <FileCode2 size={15} />
+                  <span>
+                    <strong>Fountain 工业剧本</strong>
+                    <small>.fountain · 兼容 Final Draft / Highland</small>
+                  </span>
+                  <em>推荐</em>
+                </button>
+                <button
+                  type="button"
+                  role="menuitem"
+                  className="export-menu-item"
+                  onClick={() => {
+                    setExportMenu(false);
+                    download("md");
+                  }}
+                >
+                  <FileText size={15} />
+                  <span>
+                    <strong>Markdown 排版稿</strong>
+                    <small>.md · 适合 Notion / 团队审阅</small>
+                  </span>
+                </button>
+                <button
+                  type="button"
+                  role="menuitem"
+                  className="export-menu-item"
+                  onClick={() => {
+                    setExportMenu(false);
+                    download("txt");
+                  }}
+                >
+                  <FileText size={15} />
+                  <span>
+                    <strong>纯文本阅读稿</strong>
+                    <small>.txt · 轻量分发与打印</small>
+                  </span>
+                </button>
+              </div>
+            )}
           </div>
         </div>
       </header>
@@ -997,6 +1070,20 @@ export default function Studio() {
                   </button>
                 </footer>
               </div>
+              <div className="capability-strip" aria-label="核心创作能力">
+                <span>
+                  <LockKeyhole size={12} /> 原子锁段精修
+                </span>
+                <span>
+                  <Activity size={12} /> 张力雷达诊断
+                </span>
+                <span>
+                  <LayoutList size={12} /> 卡片 / 工业双视图
+                </span>
+                <span>
+                  <FileCode2 size={12} /> Fountain 标准导出
+                </span>
+              </div>
               <div className="example-heading">
                 或者，从一则故事开始 <span>完整示例 · 无需密钥</span>
               </div>
@@ -1154,7 +1241,9 @@ export default function Studio() {
               <>
                 <div className="tension-radar-bar">
                   <div className="tension-radar-summary">
-                    <span>🎬 戏剧张力指数:</span>
+                    <span className="tension-label">
+                      <Activity size={14} /> 张力雷达
+                    </span>
                     <span
                       className={`tension-badge ${
                         Number(avgTension) >= 6
@@ -1164,33 +1253,40 @@ export default function Studio() {
                             : "low"
                       }`}
                     >
-                      均值 {avgTension} / 10
+                      均分 {avgTension} / 10
                     </span>
                     {flatCount > 0 ? (
-                      <span className="tension-badge low">
-                        ⚠️ 发现 {flatCount} 处平淡过场
+                      <span className="tension-badge flat">
+                        <AlertTriangle size={12} /> {flatCount} 处平淡过场
                       </span>
                     ) : (
-                      <span className="tension-badge high">
-                        ✨ 节奏紧凑 · 冲突连贯
+                      <span className="tension-badge crisp">
+                        <Sparkles size={12} /> 节奏紧凑 · 冲突连贯
                       </span>
                     )}
                   </div>
-                  <div className="tension-beats-track" title="段落张力起伏轨 (点击定位)">
+                  <div
+                    className="tension-beats-track"
+                    title="段落张力起伏轨（点击直达对应段落）"
+                  >
                     {tensionList.map((t, idx) => (
-                      <div
+                      <button
+                        type="button"
                         key={t.blockId}
-                        className="tension-beat-pill"
+                        aria-label={`定位到第 ${idx + 1} 段，张力 ${t.score} 分`}
+                        className={`tension-beat-pill ${
+                          selected.includes(t.blockId) ? "active" : ""
+                        } ${
+                          t.score >= 7
+                            ? "peak"
+                            : t.score >= 4
+                              ? "steady"
+                              : "flat"
+                        }`}
                         style={{
-                          height: `${Math.max(20, t.score * 10)}%`,
-                          backgroundColor:
-                            t.score >= 7
-                              ? "#e53e3e"
-                              : t.score >= 4
-                                ? "#dd6b20"
-                                : "#cbd5e0",
+                          height: `${Math.max(22, t.score * 10)}%`,
                         }}
-                        title={`第 ${idx + 1} 段张力: ${t.score}/10 ${t.isFlatBeat ? "(建议精修)" : ""}`}
+                        title={`第 ${idx + 1} 段 · 张力 ${t.score}/10${t.isFlatBeat ? "（平淡过场，建议精修）" : ""}`}
                         onClick={() => {
                           setSelected([t.blockId]);
                           document
@@ -1203,19 +1299,27 @@ export default function Studio() {
                       />
                     ))}
                   </div>
-                  <div className="view-mode-switch">
+                  <div
+                    className="view-mode-switch"
+                    role="group"
+                    aria-label="剧本排版视图"
+                  >
                     <button
                       type="button"
                       className={viewMode === "card" ? "active" : ""}
+                      aria-pressed={viewMode === "card"}
                       onClick={() => setViewMode("card")}
                     >
+                      <LayoutList size={13} />
                       卡片排版
                     </button>
                     <button
                       type="button"
                       className={viewMode === "industry" ? "active" : ""}
+                      aria-pressed={viewMode === "industry"}
                       onClick={() => setViewMode("industry")}
                     >
+                      <FileCode2 size={13} />
                       工业剧本
                     </button>
                   </div>
