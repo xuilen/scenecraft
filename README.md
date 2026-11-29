@@ -5,13 +5,11 @@
 <br />
 
 <p>
-  <a href="https://scenecraft-studio-20261019-h7q.xiehui370.chatgpt.site">
-    <img src="https://img.shields.io/badge/Live_Demo-在线体验-2b624a?style=for-the-badge&logo=vercel&logoColor=white" alt="Live Demo" />
-  </a>
   <img src="https://img.shields.io/badge/Version-v2.0-1f332c?style=for-the-badge" alt="Version 2.0" />
   <img src="https://img.shields.io/badge/Next.js-16-000000?style=for-the-badge&logo=nextdotjs&logoColor=white" alt="Next.js 16" />
   <img src="https://img.shields.io/badge/React-19-20232a?style=for-the-badge&logo=react&logoColor=61dafb" alt="React 19" />
   <img src="https://img.shields.io/badge/TypeScript-5.9-3178c6?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript 5.9" />
+  <img src="https://img.shields.io/badge/Fountain-Standard-2b624a?style=for-the-badge" alt="Fountain Standard" />
   <img src="https://img.shields.io/badge/Tests-46%2F46_Passing-2b624a?style=for-the-badge" alt="Tests Passing" />
 </p>
 
@@ -21,8 +19,6 @@
 </p>
 
 <p>
-  <a href="https://scenecraft-studio-20261019-h7q.xiehui370.chatgpt.site">在线体验</a>
-  ·
   <a href="#-界面预览">界面预览</a>
   ·
   <a href="#-核心特性">核心特性</a>
@@ -201,7 +197,6 @@ npm run evaluate:live -- --provider deepseek
 - **本地单稿工作流**：当前浏览器自动保存一份工作稿，支持 Fountain / Markdown / TXT 导出；暂不包含账号同步、多作品库、多人协作或音视频生成。
 - **人机分工**：结构边界、署名归属与锁段置换由程序强校验；文学感染力、道具连续性与情感分寸仍需创作者最终把关。
 - **缓存隔离**：内置 2 套示例、6 份方向稿与 16 套精修均为固定 Demo Cache，改变人物或时长会自动切换 Live AI，绝不用无关缓存冒充真实生成。
-- **线上部署说明**：本仓库提供原始 Next.js 实现；线上体验站使用保留相同核心页面与业务代码的 Cloudflare Workers 托管适配副本，本地与线上浏览器稿件相互独立。
 
 ---
 
