@@ -45,7 +45,8 @@ export const sameBlock = (
   a.type === b.type &&
   a.content === b.content &&
   a.character === b.character &&
-  a.diagnosticNote === b.diagnosticNote;
+  a.diagnosticNote === b.diagnosticNote &&
+  a.shotHint === b.shotHint;
 
 export function targetSlice(blocks: SceneBlock[], ids: string[]) {
   if (ids.length < 1 || ids.length > 3 || new Set(ids).size !== ids.length)
@@ -103,12 +104,22 @@ export function constraints(blocks: SceneBlock[], intent: CreativeIntent) {
     target: durationToSeconds(intent.durationTarget),
   };
 }
+import { serializeToFountain } from "./fountain";
+
 export function exportScript(
   title: string,
   intent: CreativeIntent,
   blocks: SceneBlock[],
-  format: "md" | "txt",
+  format: "md" | "txt" | "fountain",
 ) {
+  if (format === "fountain") {
+    return serializeToFountain(blocks, {
+      title,
+      author: intent.characters.map((c) => c.name).join("、"),
+      notes: `${intent.tone} · 场地：${intent.location}`,
+    });
+  }
+
   const md = format === "md";
   return (
     `${md ? "# " : ""}${title}\n\n${intent.tone} · ${formatDuration(intent.durationTarget)}\n场地：${intent.location}\n人物：${intent.characters.map((c) => c.name).join("、")}\n\n` +
@@ -120,7 +131,7 @@ export function exportScript(
             ? `${md ? "**" : ""}${b.character}${md ? "**" : ""}\n${b.content}`
             : b.type === "parenthetical"
               ? `${b.character}${formatParenthetical(b.content)}`
-              : b.content,
+              : `${b.shotHint ? b.shotHint + " " : ""}${b.content}`,
       )
       .join("\n\n")
   );

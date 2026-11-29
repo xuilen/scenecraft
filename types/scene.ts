@@ -53,6 +53,7 @@ export const blockSchema = z
     character: z.string().trim().max(40).optional(),
     content: z.string().trim().min(1).max(1500),
     diagnosticNote: z.string().max(500).optional(),
+    shotHint: z.string().max(40).optional(),
   })
   .refine(
     (b) => !["dialogue", "parenthetical"].includes(b.type) || !!b.character,
@@ -125,7 +126,24 @@ export type AIResults = {
 export type CreativeIntent = z.infer<typeof intentSchema>;
 export type ConflictDirection = z.infer<typeof directionSchema>;
 export type SceneBlock = z.infer<typeof blockSchema>;
+export type ScriptBlock = SceneBlock;
 export type BlockType = SceneBlock["type"];
+export const doctorTechniqueSchema = z.enum([
+  "show_dont_tell",
+  "inject_subtext",
+  "tighten_pacing",
+  "custom",
+]);
+export type DoctorTechnique = z.infer<typeof doctorTechniqueSchema>;
+
+export const tensionBeatAnalysisSchema = z.object({
+  blockId: z.string(),
+  score: z.number().min(1).max(10),
+  isFlatBeat: z.boolean(),
+  doctorTip: z.string().optional(),
+});
+export type TensionBeatAnalysis = z.infer<typeof tensionBeatAnalysisSchema>;
+
 export interface RevisionProposal {
   id: string;
   targetBlockIds: string[];
@@ -135,5 +153,6 @@ export interface RevisionProposal {
   proposedBlocks: SceneBlock[];
   status: "pending" | "accepted" | "rejected";
   createdAt: number;
+  technique?: DoctorTechnique;
 }
 export type Mode = "demo" | "live";

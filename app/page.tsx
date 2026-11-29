@@ -35,6 +35,7 @@ import {
   sameData,
   formatParenthetical,
 } from "@/lib/scene";
+import { analyzeSceneTension } from "@/lib/diagnostics";
 import { rewriteOptions } from "@/lib/rewrite-options";
 import { ConfirmDialog } from "@/components/ConfirmDialog";
 import {
@@ -77,6 +78,7 @@ function BlockText({ block }: { block: SceneBlock }) {
     <>
       {block.character && <span className="character">{block.character}</span>}
       <p>
+        {block.shotHint && <span className="shot-hint">{block.shotHint}</span>}
         {block.type === "parenthetical"
           ? formatParenthetical(block.content)
           : block.content}
@@ -89,6 +91,7 @@ export default function Studio() {
   const s = useSceneStore();
   const [ready, setReady] = useState(false);
   const [selected, setSelected] = useState<string[]>([]);
+  const [viewMode, setViewMode] = useState<"card" | "industry">("card");
   const [instruction, setInstruction] = useState<string>(chips[0]);
   const [proposal, setProposal] = useState<RevisionProposal | null>(null);
   const [notes, setNotes] = useState<Notes>([]);
@@ -461,18 +464,20 @@ export default function Studio() {
       direction === -1 ? [next.id, ...selected] : [...selected, next.id],
     );
   }
-  function download(format: "md" | "txt") {
+  function download(format: "md" | "txt" | "fountain") {
+    const ext = format === "fountain" ? "fountain" : format;
+    const mime = format === "fountain" ? "text/vnd.fountain;charset=utf-8" : "text/plain;charset=utf-8";
     const url = URL.createObjectURL(
       new Blob([exportScript(s.title, s.intent, s.blocks, format)], {
-        type: "text/plain;charset=utf-8",
+        type: mime,
       }),
     );
     const a = document.createElement("a");
     a.href = url;
-    a.download = `${s.title.replace(/[<>:"/\\|?*]/g, "_") || "一幕成戏"}.${format}`;
+    a.download = `${s.title.replace(/[<>:"/\\|?*]/g, "_") || "一幕成戏"}.${ext}`;
     a.click();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
-    setNotice("作品已导出。");
+    setNotice(format === "fountain" ? "Fountain 工业剧本已导出。" : "作品已导出。");
   }
   function saveBlock() {
     if (!edit) return;
@@ -569,14 +574,28 @@ export default function Studio() {
               <Redo2 size={17} />
             </button>
           </div>
-          <button
-            className="export-btn"
-            disabled={!s.blocks.length || !!edit}
-            onClick={() => download("md")}
-          >
-            <Download size={15} />
-            <span>导出剧本</span>
-          </button>
+          <div style={{ display: "flex", gap: "6px" }}>
+            <button
+              type="button"
+              className="export-btn"
+              disabled={!s.blocks.length || !!edit}
+              onClick={() => download("fountain")}
+              title="导出标准工业 Fountain 格式 (.fountain)"
+            >
+              <Download size={14} />
+              <span>Fountain</span>
+            </button>
+            <button
+              type="button"
+              className="export-btn"
+              disabled={!s.blocks.length || !!edit}
+              onClick={() => download("md")}
+              title="导出 Markdown 格式 (.md)"
+            >
+              <Download size={14} />
+              <span>Markdown</span>
+            </button>
+          </div>
         </div>
       </header>
       {modePanel && (
@@ -1123,20 +1142,96 @@ export default function Studio() {
               )}
             </div>
           )}
-          {s.stage === "script" && (
-            <>
-              <div className="manuscript">
-                <div className="paper-heading">
-                  <span>SCENE 01 / 单场戏</span>
-                  <h2>{s.title}</h2>
-                  <p>
-                    {s.intent.tone} <i />{" "}
-                    {s.intent.characters.map((c) => c.name).join(" / ")}
-                  </p>
+          {s.stage === "script" && (() => {
+            const tensionList = analyzeSceneTension(s.blocks);
+            const flatCount = tensionList.filter((t) => t.isFlatBeat).length;
+            const avgTension = (
+              tensionList.reduce((acc, t) => acc + t.score, 0) /
+              (tensionList.length || 1)
+            ).toFixed(1);
+
+            return (
+              <>
+                <div className="tension-radar-bar">
+                  <div className="tension-radar-summary">
+                    <span>🎬 戏剧张力指数:</span>
+                    <span
+                      className={`tension-badge ${
+                        Number(avgTension) >= 6
+                          ? "high"
+                          : Number(avgTension) >= 4
+                            ? "medium"
+                            : "low"
+                      }`}
+                    >
+                      均值 {avgTension} / 10
+                    </span>
+                    {flatCount > 0 ? (
+                      <span className="tension-badge low">
+                        ⚠️ 发现 {flatCount} 处平淡过场
+                      </span>
+                    ) : (
+                      <span className="tension-badge high">
+                        ✨ 节奏紧凑 · 冲突连贯
+                      </span>
+                    )}
+                  </div>
+                  <div className="tension-beats-track" title="段落张力起伏轨 (点击定位)">
+                    {tensionList.map((t, idx) => (
+                      <div
+                        key={t.blockId}
+                        className="tension-beat-pill"
+                        style={{
+                          height: `${Math.max(20, t.score * 10)}%`,
+                          backgroundColor:
+                            t.score >= 7
+                              ? "#e53e3e"
+                              : t.score >= 4
+                                ? "#dd6b20"
+                                : "#cbd5e0",
+                        }}
+                        title={`第 ${idx + 1} 段张力: ${t.score}/10 ${t.isFlatBeat ? "(建议精修)" : ""}`}
+                        onClick={() => {
+                          setSelected([t.blockId]);
+                          document
+                            .getElementById(`block-${t.blockId}`)
+                            ?.scrollIntoView({
+                              behavior: "smooth",
+                              block: "center",
+                            });
+                        }}
+                      />
+                    ))}
+                  </div>
+                  <div className="view-mode-switch">
+                    <button
+                      type="button"
+                      className={viewMode === "card" ? "active" : ""}
+                      onClick={() => setViewMode("card")}
+                    >
+                      卡片排版
+                    </button>
+                    <button
+                      type="button"
+                      className={viewMode === "industry" ? "active" : ""}
+                      onClick={() => setViewMode("industry")}
+                    >
+                      工业剧本
+                    </button>
+                  </div>
                 </div>
-                <div className="selection-hint">
-                  单击选段 · Shift 连选最多 3 段 · 双击编辑
-                </div>
+                <div className={`manuscript ${viewMode === "industry" ? "industry-view" : ""}`}>
+                  <div className="paper-heading">
+                    <span>SCENE 01 / 单场戏 {viewMode === "industry" ? "(Fountain 规范)" : ""}</span>
+                    <h2>{s.title}</h2>
+                    <p>
+                      {s.intent.tone} <i />{" "}
+                      {s.intent.characters.map((c) => c.name).join(" / ")}
+                    </p>
+                  </div>
+                  <div className="selection-hint">
+                    单击选段 · Shift 连选最多 3 段 · 双击编辑
+                  </div>
                 {s.blocks.map((b, i) => (
                   <div
                     id={`block-${b.id}`}
@@ -1270,16 +1365,36 @@ export default function Studio() {
                   {s.blocks.reduce((n, b) => n + b.content.length, 0)} 字 ·{" "}
                   {s.blocks.length} 段
                 </span>
-                <button
-                  className="text-button"
-                  onClick={() => download("txt")}
-                  disabled={!!edit}
-                >
-                  导出纯文本 <Download size={13} />
-                </button>
+                <div style={{ display: "flex", gap: "10px", flexWrap: "wrap" }}>
+                  <button
+                    type="button"
+                    className="text-button"
+                    onClick={() => download("fountain")}
+                    disabled={!!edit}
+                    title="导出符合 Final Draft / Highland 工业标准的 Fountain 纯文本"
+                  >
+                    导出 Fountain <Download size={13} />
+                  </button>
+                  <button
+                    type="button"
+                    className="text-button"
+                    onClick={() => download("md")}
+                    disabled={!!edit}
+                  >
+                    导出 Markdown <Download size={13} />
+                  </button>
+                  <button
+                    type="button"
+                    className="text-button"
+                    onClick={() => download("txt")}
+                    disabled={!!edit}
+                  >
+                    导出纯文本 <Download size={13} />
+                  </button>
+                </div>
               </div>
             </>
-          )}
+          );})()}
         </section>
         <aside className="revision-panel">
           <div className="panel-heading">
