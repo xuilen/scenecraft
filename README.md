@@ -5,6 +5,9 @@
 <br />
 
 <p>
+  <a href="https://scenecraft-web.vercel.app">
+    <img src="https://img.shields.io/badge/Live_Demo-在线体验-2b624a?style=for-the-badge&logo=vercel&logoColor=white" alt="Live Demo" />
+  </a>
   <img src="https://img.shields.io/badge/Version-v2.0-1f332c?style=for-the-badge" alt="Version 2.0" />
   <img src="https://img.shields.io/badge/Next.js-16-000000?style=for-the-badge&logo=nextdotjs&logoColor=white" alt="Next.js 16" />
   <img src="https://img.shields.io/badge/React-19-20232a?style=for-the-badge&logo=react&logoColor=61dafb" alt="React 19" />
@@ -19,6 +22,8 @@
 </p>
 
 <p>
+  <a href="https://scenecraft-web.vercel.app">在线体验</a>
+  ·
   <a href="#-界面预览">界面预览</a>
   ·
   <a href="#-核心特性">核心特性</a>
